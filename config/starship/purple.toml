@@ -1,0 +1,128 @@
+# https://starship.rs/config/
+
+add_newline = true
+
+format = """
+[](fg:color_1)\
+$os\
+[](fg:color_1 bg:color_3)\
+$username\
+[ ](fg:color_3)\
+[](fg:color_3)\
+$directory\
+[ ](fg:color_3 bg:color_4)\
+$git_branch\
+[ ](fg:color_4 bg:color_5)\
+$git_status\
+$git_metrics\
+[ ](fg:color_5 bg:color_6)\
+$python\
+$nodejs\
+[](fg:color_6 bg:color_7)\
+$time\
+$memory_usage\
+$shell\
+[ ](fg:color_7)\
+$line_break$character
+"""
+
+palette = 'purple'
+
+[palettes.purple]
+color_1 = "#330361"
+color_2 = "#50138a"
+color_3 = "#742cb8"
+color_4 = "#a152eb"
+color_5 = "#bb78fa"
+color_6 = "#c699f0"
+color_7 = "#d4b6f0"
+color_success = "#a6f29d"
+color_error = "#f562bf"
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = '[](fg:color_success)[😸 ](bg:color_success)[ ](bold fg:color_success)'
+error_symbol = '[](fg:color_error)[😹 ](bg:color_error)[ ](bold fg:color_error)'
+
+[os]
+style  = "bg:color_1"
+format = "[$symbol]($style)"
+disabled = false
+
+[os.symbols]
+Linux   = "🐶 "
+Debian  = "🐶 "
+Ubuntu  = "🐶 "
+Windows = "🐶 "
+Macos = "🐶 "
+
+[username]
+style_user = "bg:color_3 bold"
+style_root = "bg:color_3 bold"
+format = '[ $user ]($style)'
+
+[directory]
+style  = "bg:color_3"
+format = "[ $path ]($style)"
+home_symbol = "🏠 "
+truncation_length = 30
+truncation_symbol = ".../"
+truncate_to_repo = false
+
+[git_branch]
+style = 'bg:color_4'
+format = "[$symbol$branch(:$remote_branch) ]($style)"
+
+[git_status]
+style = 'bg:color_5'
+format = '[($all_status$ahead_behind )]($style)'
+conflicted = '='
+ahead = '⇡ ${count}'
+behind = '⇣ ${count}'
+diverged = '⇕'
+up_to_date = '✓'
+untracked = '?${count}'
+stashed = '$'
+modified = '!${count}'
+staged = "+${count}"
+renamed = '»${count}'
+deleted = 'x${count}'
+
+[git_metrics]
+added_style = 'bg:color_5'
+deleted_style = 'bg:color_5'
+format = '[ \(+$added/-$deleted\)]($deleted_style)'
+disabled = false
+
+[python]
+symbol = "🐍"
+style = 'bg:color_6'
+format = '[$symbol $version(\(#$virtualenv\)) ]($style)'
+
+[nodejs]
+symbol = "🤖"
+style = 'bg:color_6'
+format = '[$symbol $version ]($style)'
+
+[time]
+disabled = false
+use_12hr = false
+time_format = "%T"
+style = "bg:color_7 dimmed"
+format = '[⌛ $time ]($style)'
+
+[memory_usage]
+symbol = "💾"
+style = "bg:color_7 dimmed"
+format = "[$symbol ${ram}( | ${swap})]($style)"
+threshold = 50
+disabled = false
+
+[shell]
+zsh_indicator = "zsh"
+bash_indicator = "bash"
+style = "bg:color_7 dimmed"
+format = '[ ▶️  $indicator ]($style)'
+disabled = false

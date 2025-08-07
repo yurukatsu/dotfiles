@@ -1,0 +1,6 @@
+# Claude Code
+.claude/settings.local.json
+
+# Git configuration
+.gitconfig
+.gitconfig_work

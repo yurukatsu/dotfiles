@@ -1,0 +1,6 @@
+[tools]
+node = "24.0.2"
+uv = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["python"]
